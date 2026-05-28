@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA Pasaules Kauss 2026™ • Spēļu Grafiks</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0e17;
+  --surface: #111827;
+  --surface2: #1a2235;
+  --border: #1e293b;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #f59e0b;
+  --accent-glow: rgba(245, 158, 11, 0.18);
+  --green: #10b981;
+  --red: #ef4444;
+  --blue: #3b82f6;
+  --group-a: #eab308;
+  --group-b: #3b82f6;
+  --group-c: #ef4444;
+  --group-d: #10b981;
+  --group-e: #8b5cf6;
+  --group-f: #f97316;
+  --group-g: #06b6d4;
+  --group-h: #ec4899;
+  --group-i: #84cc16;
+  --group-j: #14b8a6;
+  --group-k: #6366f1;
+  --group-l: #d946ef;
+  --round32: #22c55e;
+  --round16: #a855f7;
+  --qf: #f59e0b;
+  --sf: #f97316;
+  --bronze: #c084fc;
+  --final: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(160deg, #0f172a 0%, #1a0a2e 50%, #0a1628 100%);
+  border-bottom: 1px solid #1e293b;
+  padding: 48px 32px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(245,158,11,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+.hero .subtitle {
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.hero .stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.hero .stat {
+  text-align: center;
+}
+.hero .stat .num {
+  font-size: 36px;
+  font-weight: 800;
+  color: #f59e0b;
+}
+.hero .stat .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  justify-content: center;
+}
+.filter-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: all 0.2s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.filter-btn:hover { border-color: #475569; color: var(--text); }
+.filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+/* Date header */
+.date-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+.date-header:first-of-type { margin-top: 0; }
+.date-header .day {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.date-header .count {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface2);
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-weight: 500;
+}
+
+/* Table */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+thead th {
+  background: var(--surface2);
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(30,41,59,0.5);
+  white-space: nowrap;
+}
+tbody tr { transition: background 0.15s; }
+tbody tr:hover { background: rgba(245,158,11,0.04); }
+
+/* Team cells */
+td.team1 { font-weight: 600; text-align: right; padding-right: 6px; color: var(--text); }
+td.team2 { font-weight: 600; text-align: left; padding-left: 6px; color: var(--text); }
+td.vs { text-align: center; color: var(--text-muted); font-weight: 700; font-size: 12px; width: 0; padding: 10px 4px; }
+
+/* Time badge */
+.time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface2);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #f59e0b;
+}
+
+/* Group/Stage badge */
+.stage-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Knockout row */
+tr.knockout td { color: var(--text-muted); font-style: italic; }
+tr.knockout td.team1, tr.knockout td.team2 { color: var(--text-muted); font-weight: 500; }
+
+/* Venue */
+td.venue { color: var(--text-muted); font-size: 12px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+.footer strong { color: #f59e0b; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container { padding: 16px 8px; }
+  table { font-size: 12px; }
+  thead th, tbody td { padding: 8px 8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>FIFA Pasaules Kauss 2026™</h1>
+  <div class="subtitle">Kanāda • Meksika • ASV &nbsp;|&nbsp; 11. jūnijs – 19. jūlijs</div>
+  <div class="stats">
+    <div class="stat"><div class="num">104</div><div class="label">Spēles</div></div>
+    <div class="stat"><div class="num">48</div><div class="label">Komandas</div></div>
+    <div class="stat"><div class="num">16</div><div class="label">Stadioni</div></div>
+    <div class="stat"><div class="num">39</div><div class="label">Dienas</div></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterTable('all', this)">Visas spēles</button>
+    <button class="filter-btn" onclick="filterTable('group', this)">Grupu turnīrs</button>
+    <button class="filter-btn" onclick="filterTable('knockout', this)">Izslēgšanas spēles</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="schedule">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Grupa</th>
+          <th style="text-align:right">Komanda 1</th>
+          <th></th>
+          <th style="text-align:left">Komanda 2</th>
+          <th>Laiks (LV)</th>
+          <th>Stadions</th>
+        </tr>
+      </thead>
+      <tbody>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">11. jūnijs</span><span class="count">2 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">1</td>
+        <td><span class="stage-badge">A</span></td>
+        <td class="team1">Meksika</td>
+        <td class="vs">—</td>
+        <td class="team2">Dienvidāfrika</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">Estadio Azteca, Mehiko</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">2</td>
+        <td><span class="stage-badge">A</span></td>
+        <td class="team1">Dienvidkoreja</td>
+        <td class="vs">—</td>
+        <td class="team2">Čehija</td>
+        <td><span class="time-badge">🕐 05:0</span></td>
+        <td class="venue">Estadio Akron, Gvadalahara</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">12. jūnijs</span><span class="count">2 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">3</td>
+        <td><span class="stage-badge">B</span></td>
+        <td class="team1">Kanāda</td>
+        <td class="vs">—</td>
+        <td class="team2">Bosnija un Hercegovina</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">BMO Field, Toronto</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">4</td>
+        <td><span class="stage-badge">D</span></td>
+        <td class="team1">ASV</td>
+        <td class="vs">—</td>
+        <td class="team2">Paragvaja</td>
+        <td><span class="time-badge">🕐 04:0</span></td>
+        <td class="venue">SoFi Stadium, Losandželosa</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">13. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">5</td>
+        <td><span class="stage-badge">B</span></td>
+        <td class="team1">Katara</td>
+        <td class="vs">—</td>
+        <td class="team2">Šveice</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">Levi's Stadium, Santaklāra</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">6</td>
+        <td><span class="stage-badge">C</span></td>
+        <td class="team1">Brazīlija</td>
+        <td class="vs">—</td>
+        <td class="team2">Maroka</td>
+        <td><span class="time-badge">🕐 01:0</span></td>
+        <td class="venue">MetLife Stadium, Ņūdžersija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">7</td>
+        <td><span class="stage-badge">C</span></td>
+        <td class="team1">Haiti</td>
+        <td class="vs">—</td>
+        <td class="team2">Skotija</td>
+        <td><span class="time-badge">🕐 04:0</span></td>
+        <td class="venue">Gillette Stadium, Bostona</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">8</td>
+        <td><span class="stage-badge">D</span></td>
+        <td class="team1">Austrālija</td>
+        <td class="vs">—</td>
+        <td class="team2">Turcija</td>
+        <td><span class="time-badge">🕐 07:0</span></td>
+        <td class="venue">BC Place, Vankūvera</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">14. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">9</td>
+        <td><span class="stage-badge">E</span></td>
+        <td class="team1">Vācija</td>
+        <td class="vs">—</td>
+        <td class="team2">Kirasao</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">NRG Stadium, Hjūstona</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">10</td>
+        <td><span class="stage-badge">F</span></td>
+        <td class="team1">Nīderlande</td>
+        <td class="vs">—</td>
+        <td class="team2">Japāna</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">AT&T Stadium, Dalasa</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">11</td>
+        <td><span class="stage-badge">E</span></td>
+        <td class="team1">Kotdivuāra</td>
+        <td class="vs">—</td>
+        <td class="team2">Ekvadora</td>
+        <td><span class="time-badge">🕐 02:0</span></td>
+        <td class="venue">Lincoln Financial Field, Filadelfija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">12</td>
+        <td><span class="stage-badge">F</span></td>
+        <td class="team1">Zviedrija</td>
+        <td class="vs">—</td>
+        <td class="team2">Tunisija</td>
+        <td><span class="time-badge">🕐 05:0</span></td>
+        <td class="venue">Estadio BBVA, Monterreja</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">15. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">13</td>
+        <td><span class="stage-badge">H</span></td>
+        <td class="team1">Spānija</td>
+        <td class="vs">—</td>
+        <td class="team2">Kaboverde</td>
+        <td><span class="time-badge">🕐 19:0</span></td>
+        <td class="venue">Mercedes-Benz Stadium, Atlanta</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">14</td>
+        <td><span class="stage-badge">G</span></td>
+        <td class="team1">Beļģija</td>
+        <td class="vs">—</td>
+        <td class="team2">Ēģipte</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">Lumen Field, Sietla</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">15</td>
+        <td><span class="stage-badge">H</span></td>
+        <td class="team1">Saūda Arābija</td>
+        <td class="vs">—</td>
+        <td class="team2">Urugvaja</td>
+        <td><span class="time-badge">🕐 01:0</span></td>
+        <td class="venue">Hard Rock Stadium, Maiami</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">16</td>
+        <td><span class="stage-badge">G</span></td>
+        <td class="team1">Irāna</td>
+        <td class="vs">—</td>
+        <td class="team2">Jaunzēlande</td>
+        <td><span class="time-badge">🕐 04:0</span></td>
+        <td class="venue">SoFi Stadium, Losandželosa</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">16. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">17</td>
+        <td><span class="stage-badge">I</span></td>
+        <td class="team1">Francija</td>
+        <td class="vs">—</td>
+        <td class="team2">Senegāla</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">MetLife Stadium, Ņūdžersija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">18</td>
+        <td><span class="stage-badge">I</span></td>
+        <td class="team1">Irāka</td>
+        <td class="vs">—</td>
+        <td class="team2">Norvēģija</td>
+        <td><span class="time-badge">🕐 01:0</span></td>
+        <td class="venue">Gillette Stadium, Bostona</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">19</td>
+        <td><span class="stage-badge">J</span></td>
+        <td class="team1">Argentīna</td>
+        <td class="vs">—</td>
+        <td class="team2">Alžīrija</td>
+        <td><span class="time-badge">🕐 04:0</span></td>
+        <td class="venue">Arrowhead Stadium, Kanzassitija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">20</td>
+        <td><span class="stage-badge">J</span></td>
+        <td class="team1">Austrija</td>
+        <td class="vs">—</td>
+        <td class="team2">Jordānija</td>
+        <td><span class="time-badge">🕐 07:0</span></td>
+        <td class="venue">Levi's Stadium, Santaklāra</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">17. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">21</td>
+        <td><span class="stage-badge">K</span></td>
+        <td class="team1">Portugāle</td>
+        <td class="vs">—</td>
+        <td class="team2">Kongo DR</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">NRG Stadium, Hjūstona</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">22</td>
+        <td><span class="stage-badge">L</span></td>
+        <td class="team1">Anglija</td>
+        <td class="vs">—</td>
+        <td class="team2">Horvātija</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">AT&T Stadium, Dalasa</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">23</td>
+        <td><span class="stage-badge">L</span></td>
+        <td class="team1">Gana</td>
+        <td class="vs">—</td>
+        <td class="team2">Panama</td>
+        <td><span class="time-badge">🕐 02:0</span></td>
+        <td class="venue">BMO Field, Toronto</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">24</td>
+        <td><span class="stage-badge">K</span></td>
+        <td class="team1">Uzbekistāna</td>
+        <td class="vs">—</td>
+        <td class="team2">Kolumbija</td>
+        <td><span class="time-badge">🕐 05:0</span></td>
+        <td class="venue">Estadio Azteca, Mehiko</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">18. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">25</td>
+        <td><span class="stage-badge">A</span></td>
+        <td class="team1">Čehija</td>
+        <td class="vs">—</td>
+        <td class="team2">Dienvidāfrika</td>
+        <td><span class="time-badge">🕐 19:0</span></td>
+        <td class="venue">Mercedes-Benz Stadium, Atlanta</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">26</td>
+        <td><span class="stage-badge">B</span></td>
+        <td class="team1">Šveice</td>
+        <td class="vs">—</td>
+        <td class="team2">Bosnija un Hercegovina</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">SoFi Stadium, Losandželosa</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">27</td>
+        <td><span class="stage-badge">B</span></td>
+        <td class="team1">Kanāda</td>
+        <td class="vs">—</td>
+        <td class="team2">Katara</td>
+        <td><span class="time-badge">🕐 01:0</span></td>
+        <td class="venue">BC Place, Vankūvera</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">28</td>
+        <td><span class="stage-badge">A</span></td>
+        <td class="team1">Meksika</td>
+        <td class="vs">—</td>
+        <td class="team2">Dienvidkoreja</td>
+        <td><span class="time-badge">🕐 04:0</span></td>
+        <td class="venue">Estadio Akron, Gvadalahara</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">19. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">29</td>
+        <td><span class="stage-badge">D</span></td>
+        <td class="team1">ASV</td>
+        <td class="vs">—</td>
+        <td class="team2">Austrālija</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">Lumen Field, Sietla</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">30</td>
+        <td><span class="stage-badge">C</span></td>
+        <td class="team1">Skotija</td>
+        <td class="vs">—</td>
+        <td class="team2">Maroka</td>
+        <td><span class="time-badge">🕐 01:0</span></td>
+        <td class="venue">Gillette Stadium, Bostona</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">31</td>
+        <td><span class="stage-badge">C</span></td>
+        <td class="team1">Brazīlija</td>
+        <td class="vs">—</td>
+        <td class="team2">Haiti</td>
+        <td><span class="time-badge">🕐 04:0</span></td>
+        <td class="venue">Lincoln Financial Field, Filadelfija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">32</td>
+        <td><span class="stage-badge">D</span></td>
+        <td class="team1">Turcija</td>
+        <td class="vs">—</td>
+        <td class="team2">Paragvaja</td>
+        <td><span class="time-badge">🕐 06:0</span></td>
+        <td class="venue">Levi's Stadium, Santaklāra</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">20. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">33</td>
+        <td><span class="stage-badge">F</span></td>
+        <td class="team1">Nīderlande</td>
+        <td class="vs">—</td>
+        <td class="team2">Zviedrija</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">NRG Stadium, Hjūstona</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">34</td>
+        <td><span class="stage-badge">E</span></td>
+        <td class="team1">Vācija</td>
+        <td class="vs">—</td>
+        <td class="team2">Kotdivuāra</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">BMO Field, Toronto</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">35</td>
+        <td><span class="stage-badge">E</span></td>
+        <td class="team1">Ekvadora</td>
+        <td class="vs">—</td>
+        <td class="team2">Kirasao</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">Arrowhead Stadium, Kanzassitija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">36</td>
+        <td><span class="stage-badge">F</span></td>
+        <td class="team1">Tunisija</td>
+        <td class="vs">—</td>
+        <td class="team2">Japāna</td>
+        <td><span class="time-badge">🕐 07:0</span></td>
+        <td class="venue">Estadio BBVA, Monterreja</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">21. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">37</td>
+        <td><span class="stage-badge">H</span></td>
+        <td class="team1">Spānija</td>
+        <td class="vs">—</td>
+        <td class="team2">Saūda Arābija</td>
+        <td><span class="time-badge">🕐 19:0</span></td>
+        <td class="venue">Mercedes-Benz Stadium, Atlanta</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">38</td>
+        <td><span class="stage-badge">G</span></td>
+        <td class="team1">Beļģija</td>
+        <td class="vs">—</td>
+        <td class="team2">Irāna</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">SoFi Stadium, Losandželosa</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">39</td>
+        <td><span class="stage-badge">H</span></td>
+        <td class="team1">Urugvaja</td>
+        <td class="vs">—</td>
+        <td class="team2">Kaboverde</td>
+        <td><span class="time-badge">🕐 01:0</span></td>
+        <td class="venue">Hard Rock Stadium, Maiami</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">40</td>
+        <td><span class="stage-badge">G</span></td>
+        <td class="team1">Jaunzēlande</td>
+        <td class="vs">—</td>
+        <td class="team2">Ēģipte</td>
+        <td><span class="time-badge">🕐 04:0</span></td>
+        <td class="venue">BC Place, Vankūvera</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">22. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">41</td>
+        <td><span class="stage-badge">J</span></td>
+        <td class="team1">Argentīna</td>
+        <td class="vs">—</td>
+        <td class="team2">Austrija</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">AT&T Stadium, Dalasa</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">42</td>
+        <td><span class="stage-badge">I</span></td>
+        <td class="team1">Francija</td>
+        <td class="vs">—</td>
+        <td class="team2">Irāka</td>
+        <td><span class="time-badge">🕐 00:0</span></td>
+        <td class="venue">Lincoln Financial Field, Filadelfija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">43</td>
+        <td><span class="stage-badge">I</span></td>
+        <td class="team1">Norvēģija</td>
+        <td class="vs">—</td>
+        <td class="team2">Senegāla</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">MetLife Stadium, Ņūdžersija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">44</td>
+        <td><span class="stage-badge">J</span></td>
+        <td class="team1">Jordānija</td>
+        <td class="vs">—</td>
+        <td class="team2">Alžīrija</td>
+        <td><span class="time-badge">🕐 06:0</span></td>
+        <td class="venue">Levi's Stadium, Santaklāra</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">23. jūnijs</span><span class="count">4 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">45</td>
+        <td><span class="stage-badge">K</span></td>
+        <td class="team1">Portugāle</td>
+        <td class="vs">—</td>
+        <td class="team2">Uzbekistāna</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">NRG Stadium, Hjūstona</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">46</td>
+        <td><span class="stage-badge">L</span></td>
+        <td class="team1">Anglija</td>
+        <td class="vs">—</td>
+        <td class="team2">Gana</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">Gillette Stadium, Bostona</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">47</td>
+        <td><span class="stage-badge">L</span></td>
+        <td class="team1">Panama</td>
+        <td class="vs">—</td>
+        <td class="team2">Horvātija</td>
+        <td><span class="time-badge">🕐 02:0</span></td>
+        <td class="venue">BMO Field, Toronto</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">48</td>
+        <td><span class="stage-badge">K</span></td>
+        <td class="team1">Kolumbija</td>
+        <td class="vs">—</td>
+        <td class="team2">Kongo DR</td>
+        <td><span class="time-badge">🕐 05:0</span></td>
+        <td class="venue">Estadio Akron, Gvadalahara</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">24. jūnijs</span><span class="count">6 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">49</td>
+        <td><span class="stage-badge">B</span></td>
+        <td class="team1">Šveice</td>
+        <td class="vs">—</td>
+        <td class="team2">Kanāda</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">BC Place, Vankūvera</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">50</td>
+        <td><span class="stage-badge">B</span></td>
+        <td class="team1">Bosnija un Hercegovina</td>
+        <td class="vs">—</td>
+        <td class="team2">Katara</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">Lumen Field, Sietla</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">51</td>
+        <td><span class="stage-badge">C</span></td>
+        <td class="team1">Brazīlija</td>
+        <td class="vs">—</td>
+        <td class="team2">Skotija</td>
+        <td><span class="time-badge">🕐 01:0</span></td>
+        <td class="venue">Hard Rock Stadium, Maiami</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">52</td>
+        <td><span class="stage-badge">C</span></td>
+        <td class="team1">Maroka</td>
+        <td class="vs">—</td>
+        <td class="team2">Haiti</td>
+        <td><span class="time-badge">🕐 01:0</span></td>
+        <td class="venue">Mercedes-Benz Stadium, Atlanta</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">53</td>
+        <td><span class="stage-badge">A</span></td>
+        <td class="team1">Meksika</td>
+        <td class="vs">—</td>
+        <td class="team2">Čehija</td>
+        <td><span class="time-badge">🕐 04:0</span></td>
+        <td class="venue">Estadio Azteca, Mehiko</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">54</td>
+        <td><span class="stage-badge">A</span></td>
+        <td class="team1">Dienvidkoreja</td>
+        <td class="vs">—</td>
+        <td class="team2">Dienvidāfrika</td>
+        <td><span class="time-badge">🕐 04:0</span></td>
+        <td class="venue">Estadio BBVA, Monterreja</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">25. jūnijs</span><span class="count">6 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">55</td>
+        <td><span class="stage-badge">E</span></td>
+        <td class="team1">Ekvadora</td>
+        <td class="vs">—</td>
+        <td class="team2">Vācija</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">MetLife Stadium, Ņūdžersija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">56</td>
+        <td><span class="stage-badge">E</span></td>
+        <td class="team1">Kirasao</td>
+        <td class="vs">—</td>
+        <td class="team2">Kotdivuāra</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">Lincoln Financial Field, Filadelfija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">57</td>
+        <td><span class="stage-badge">F</span></td>
+        <td class="team1">Tunisija</td>
+        <td class="vs">—</td>
+        <td class="team2">Nīderlande</td>
+        <td><span class="time-badge">🕐 02:0</span></td>
+        <td class="venue">Arrowhead Stadium, Kanzassitija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">58</td>
+        <td><span class="stage-badge">F</span></td>
+        <td class="team1">Japāna</td>
+        <td class="vs">—</td>
+        <td class="team2">Zviedrija</td>
+        <td><span class="time-badge">🕐 02:0</span></td>
+        <td class="venue">AT&T Stadium, Dalasa</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">59</td>
+        <td><span class="stage-badge">D</span></td>
+        <td class="team1">ASV</td>
+        <td class="vs">—</td>
+        <td class="team2">Turcija</td>
+        <td><span class="time-badge">🕐 05:0</span></td>
+        <td class="venue">SoFi Stadium, Losandželosa</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">60</td>
+        <td><span class="stage-badge">D</span></td>
+        <td class="team1">Paragvaja</td>
+        <td class="vs">—</td>
+        <td class="team2">Austrālija</td>
+        <td><span class="time-badge">🕐 05:0</span></td>
+        <td class="venue">Levi's Stadium, Santaklāra</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">26. jūnijs</span><span class="count">6 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">61</td>
+        <td><span class="stage-badge">I</span></td>
+        <td class="team1">Norvēģija</td>
+        <td class="vs">—</td>
+        <td class="team2">Francija</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">Gillette Stadium, Bostona</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">62</td>
+        <td><span class="stage-badge">I</span></td>
+        <td class="team1">Senegāla</td>
+        <td class="vs">—</td>
+        <td class="team2">Irāka</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">BMO Field, Toronto</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">63</td>
+        <td><span class="stage-badge">H</span></td>
+        <td class="team1">Kaboverde</td>
+        <td class="vs">—</td>
+        <td class="team2">Saūda Arābija</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">NRG Stadium, Hjūstona</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">64</td>
+        <td><span class="stage-badge">H</span></td>
+        <td class="team1">Urugvaja</td>
+        <td class="vs">—</td>
+        <td class="team2">Spānija</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">Estadio Akron, Gvadalahara</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">65</td>
+        <td><span class="stage-badge">G</span></td>
+        <td class="team1">Jaunzēlande</td>
+        <td class="vs">—</td>
+        <td class="team2">Beļģija</td>
+        <td><span class="time-badge">🕐 06:0</span></td>
+        <td class="venue">BC Place, Vankūvera</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">66</td>
+        <td><span class="stage-badge">G</span></td>
+        <td class="team1">Ēģipte</td>
+        <td class="vs">—</td>
+        <td class="team2">Irāna</td>
+        <td><span class="time-badge">🕐 06:0</span></td>
+        <td class="venue">Lumen Field, Sietla</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">27. jūnijs</span><span class="count">6 spēles</span></div></td></tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">67</td>
+        <td><span class="stage-badge">L</span></td>
+        <td class="team1">Panama</td>
+        <td class="vs">—</td>
+        <td class="team2">Anglija</td>
+        <td><span class="time-badge">🕐 00:0</span></td>
+        <td class="venue">MetLife Stadium, Ņūdžersija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">68</td>
+        <td><span class="stage-badge">L</span></td>
+        <td class="team1">Horvātija</td>
+        <td class="vs">—</td>
+        <td class="team2">Gana</td>
+        <td><span class="time-badge">🕐 00:0</span></td>
+        <td class="venue">Lincoln Financial Field, Filadelfija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">69</td>
+        <td><span class="stage-badge">K</span></td>
+        <td class="team1">Kolumbija</td>
+        <td class="vs">—</td>
+        <td class="team2">Portugāle</td>
+        <td><span class="time-badge">🕐 02:30</span></td>
+        <td class="venue">Hard Rock Stadium, Maiami</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">70</td>
+        <td><span class="stage-badge">K</span></td>
+        <td class="team1">Kongo DR</td>
+        <td class="vs">—</td>
+        <td class="team2">Uzbekistāna</td>
+        <td><span class="time-badge">🕐 02:30</span></td>
+        <td class="venue">Mercedes-Benz Stadium, Atlanta</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">71</td>
+        <td><span class="stage-badge">J</span></td>
+        <td class="team1">Alžīrija</td>
+        <td class="vs">—</td>
+        <td class="team2">Austrija</td>
+        <td><span class="time-badge">🕐 05:0</span></td>
+        <td class="venue">Arrowhead Stadium, Kanzassitija</td>
+      </tr>
+      <tr class="group">
+        <td style="color:var(--text-muted);font-weight:500">72</td>
+        <td><span class="stage-badge">J</span></td>
+        <td class="team1">Jordānija</td>
+        <td class="vs">—</td>
+        <td class="team2">Argentīna</td>
+        <td><span class="time-badge">🕐 05:0</span></td>
+        <td class="venue">AT&T Stadium, Dalasa</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">28. jūnijs</span><span class="count">2 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">73</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">A2</td>
+        <td class="vs">—</td>
+        <td class="team2">B2</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">SoFi Stadium, Losandželosa</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">74</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">C1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (A/B/F/G)</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">Gillette Stadium, Bostona</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">29. jūnijs</span><span class="count">3 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">75</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">D1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (B/E/H/I)</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">AT&T Stadium, Dalasa</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">76</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">B1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (A/C/D/L)</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">BC Place, Vankūvera</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">77</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">E1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (C/D/F/J)</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">MetLife Stadium, Ņūdžersija</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">30. jūnijs</span><span class="count">3 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">78</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">F1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (A/D/E/K)</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">NRG Stadium, Hjūstona</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">79</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">G1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (B/E/H/I)</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">Mercedes-Benz Stadium, Atlanta</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">80</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">H1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (A/D/E/F)</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">SoFi Stadium, Losandželosa</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">1. jūlijs</span><span class="count">3 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">81</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">A1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (C/E/F/J)</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">Hard Rock Stadium, Maiami</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">82</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">J1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (A/B/F/G)</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">Arrowhead Stadium, Kanzassitija</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">83</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">L1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (B/C/D/E)</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">AT&T Stadium, Dalasa</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">2. jūlijs</span><span class="count">3 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">84</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">I1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (C/D/F/J)</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">Lumen Field, Sietla</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">85</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">K1</td>
+        <td class="vs">—</td>
+        <td class="team2">3. vieta (A/D/E/K)</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">Lincoln Financial Field, Filadelfija</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">86</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">D2</td>
+        <td class="vs">—</td>
+        <td class="team2">F2</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">Estadio Azteca, Mehiko</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">3. jūlijs</span><span class="count">2 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">87</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">H2</td>
+        <td class="vs">—</td>
+        <td class="team2">J2</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">BMO Field, Toronto</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">88</td>
+        <td><span class="stage-badge">1/32</span></td>
+        <td class="team1">E2</td>
+        <td class="vs">—</td>
+        <td class="team2">I2</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">Levi's Stadium, Santaklāra</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">4. jūlijs</span><span class="count">2 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">89</td>
+        <td><span class="stage-badge">1/8</span></td>
+        <td class="team1">M73 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M74 uzvarētājs</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">Gillette Stadium, Bostona</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">90</td>
+        <td><span class="stage-badge">1/8</span></td>
+        <td class="team1">M77 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M78 uzvarētājs</td>
+        <td><span class="time-badge">🕐 01:0</span></td>
+        <td class="venue">MetLife Stadium, Ņūdžersija</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">5. jūlijs</span><span class="count">2 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">91</td>
+        <td><span class="stage-badge">1/8</span></td>
+        <td class="team1">M76 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M84 uzvarētājs</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">BC Place, Vankūvera</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">92</td>
+        <td><span class="stage-badge">1/8</span></td>
+        <td class="team1">M75 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M82 uzvarētājs</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">Arrowhead Stadium, Kanzassitija</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">6. jūlijs</span><span class="count">2 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">93</td>
+        <td><span class="stage-badge">1/8</span></td>
+        <td class="team1">M79 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M80 uzvarētājs</td>
+        <td><span class="time-badge">🕐 20:0</span></td>
+        <td class="venue">Hard Rock Stadium, Maiami</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">94</td>
+        <td><span class="stage-badge">1/8</span></td>
+        <td class="team1">M81 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M83 uzvarētājs</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">AT&T Stadium, Dalasa</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">7. jūlijs</span><span class="count">2 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">95</td>
+        <td><span class="stage-badge">1/8</span></td>
+        <td class="team1">M85 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M86 uzvarētājs</td>
+        <td><span class="time-badge">🕐 23:0</span></td>
+        <td class="venue">SoFi Stadium, Losandželosa</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">96</td>
+        <td><span class="stage-badge">1/8</span></td>
+        <td class="team1">M87 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M88 uzvarētājs</td>
+        <td><span class="time-badge">🕐 03:0</span></td>
+        <td class="venue">Estadio Azteca, Mehiko</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">9. jūlijs</span><span class="count">1 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">97</td>
+        <td><span class="stage-badge">1/4</span></td>
+        <td class="team1">M89 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M90 uzvarētājs</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">Gillette Stadium, Bostona</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">10. jūlijs</span><span class="count">1 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">98</td>
+        <td><span class="stage-badge">1/4</span></td>
+        <td class="team1">M93 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M94 uzvarētājs</td>
+        <td><span class="time-badge">🕐 01:0</span></td>
+        <td class="venue">AT&T Stadium, Dalasa</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">11. jūlijs</span><span class="count">2 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">99</td>
+        <td><span class="stage-badge">1/4</span></td>
+        <td class="team1">M95 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M96 uzvarētājs</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">SoFi Stadium, Losandželosa</td>
+      </tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">100</td>
+        <td><span class="stage-badge">1/4</span></td>
+        <td class="team1">M91 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M92 uzvarētājs</td>
+        <td><span class="time-badge">🕐 04:0</span></td>
+        <td class="venue">Levi's Stadium, Santaklāra</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">14. jūlijs</span><span class="count">1 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">101</td>
+        <td><span class="stage-badge">1/2</span></td>
+        <td class="team1">M97 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M98 uzvarētājs</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">AT&T Stadium, Dalasa</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">15. jūlijs</span><span class="count">1 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">102</td>
+        <td><span class="stage-badge">1/2</span></td>
+        <td class="team1">M99 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M100 uzvarētājs</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">Mercedes-Benz Stadium, Atlanta</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">18. jūlijs</span><span class="count">1 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">103</td>
+        <td><span class="stage-badge">3. vieta</span></td>
+        <td class="team1">M101 zaudētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M102 zaudētājs</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">Hard Rock Stadium, Maiami</td>
+      </tr>
+    <tr class="date-header-row"><td colspan="7"><div class="date-header"><span class="day">19. jūlijs</span><span class="count">1 spēles</span></div></td></tr>
+      <tr class="knockout">
+        <td style="color:var(--text-muted);font-weight:500">104</td>
+        <td><span class="stage-badge">Fināls</span></td>
+        <td class="team1">M101 uzvarētājs</td>
+        <td class="vs">—</td>
+        <td class="team2">M102 uzvarētājs</td>
+        <td><span class="time-badge">🕐 22:0</span></td>
+        <td class="venue">MetLife Stadium, Ņūdžersija</td>
+      </tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footer">
+  Datu avots: FIFA.com &amp; FOX Sports &bull; Visi laiki pēc Latvijas (EEST, UTC+3) &bull;
+  <strong>Uzģenerēts ar Hermes AI Agent</strong> ✨
+</div>
+
+<script>
+function filterTable(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const rows = document.querySelectorAll('tbody tr');
+  rows.forEach(row => {
+    if (row.classList.contains('date-header-row')) {
+      // check if ANY match under this date header is visible
+      let next = row.nextElementSibling;
+      let hasVisible = false;
+      while (next && !next.classList.contains('date-header-row')) {
+        if (type === 'all' || next.classList.contains(type)) {
+          hasVisible = true;
+          break;
+        }
+        next = next.nextElementSibling;
+      }
+      row.style.display = hasVisible ? '' : 'none';
+    } else {
+      row.style.display = (type === 'all' || row.classList.contains(type)) ? '' : 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
